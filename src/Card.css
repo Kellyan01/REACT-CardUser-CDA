@@ -20,3 +20,7 @@
 .non-binaire{
     background-color: lemonchiffon;
 }
+
+.border {
+    border : 3px red solid
+}
