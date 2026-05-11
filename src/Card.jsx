@@ -1,11 +1,11 @@
 import './Card.css'
 
-function Card({image, pseudo, email, description}){
-    return <article className="card">
-        <img src={image} alt="avatar utilisateur" />
-        <h2>{pseudo}</h2>
-        <h3>{email}</h3>
-        <p>{description}</p>
+function Card({user}){
+    return <article className={"card "+user.sexe}>
+        <img src={user.image} alt="avatar utilisateur" />
+        <h2>{user.pseudo}</h2>
+        <h3>{user.email}</h3>
+        <p>{user.description}</p>
     </article>
 }
 
