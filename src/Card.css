@@ -24,3 +24,14 @@
 .border {
     border : 3px red solid
 }
+
+.countLike{
+    width : 30px;
+    height: 30px;
+    background-color: grey;
+    border-radius: 50%;
+}
+
+.like{
+    background-color: red;
+}

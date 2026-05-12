@@ -1,5 +1,6 @@
 import './App.css'
 import Card from './Card.jsx'
+import { useState } from 'react'
 
 const USERS = [
   {
@@ -26,12 +27,21 @@ const USERS = [
 ]
 
 function App() {
+  const [search, setSearch] = useState("")
+
+  const USERS_LIST = USERS.filter(element => {
+    if(!element.pseudo.includes(search)){
+      return false
+    } 
+    return true
+  })
 
   return (
     <>
       {USERS.length > 0 ? <h1>Liste des utilisateurs</h1> : <h1>Aucun utilisateur à afficher</h1>}
       {USERS.length > 0 && <p>Il y a {USERS.length} utilisateurs inscrits</p>}
-      {USERS.map((user,index)=>{
+      <input type="text" onChange={event => setSearch(event.target.value)} />
+      {USERS_LIST.map((user,index)=>{
           return <Card key={index} user={user} />
       })}
     </>
